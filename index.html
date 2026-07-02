@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>एक छोटीशी गोष्ट... ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 26px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        .gif-container img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            height: 50px;
+            position: relative;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+        #noBtn {
+            background-color: #a2a2a2;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <!-- क्युट ॲनिमेटेड GIF -->
+            <img id="statusGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWdtcmM2bnd4d3E0M3N6cWhya3M0NXF5bXpxcXY2Z3M5M3ptY293OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c4vXbe081pA5H5Fw6z/giphy.gif" alt="Cute Bear">
+        </div>
+        <!-- तुमचे मराठी प्रपोजल -->
+        <h1 id="question">तू आयुष्यभर माझी साथ देशील का? 🌹<br>Will you go out with me?</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">हो! 🥰</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">नाही 😢</button>
+        </div>
+    </div>
+
+    <script>
+        // 'नाही' बटण पळवून लावण्याचे फंक्शन
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.container');
+            
+            const maxX = container.clientWidth - noBtn.clientWidth - 40;
+            const maxY = container.clientHeight - noBtn.clientHeight - 100;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY) + 50;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // 'हो' क्लिक केल्यावर होणारे बदल
+        function celebrate() {
+            document.getElementById('question').innerHTML = "हुर्रे! मला माहीत होतं तुझा उत्तर 'हो'च असेल! ❤️✨";
+            document.getElementById('statusGif').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbms3dm96MzV3OHR2Mms0NXF5bXpxcXY2Z3M5M3ptY293OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L4lvBIFesKAcZ9N9M4/giphy.gif";
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('yesBtn').style.transform = 'scale(1.2)';
+            document.getElementById('yesBtn').innerHTML = "I Love You! 💖";
+        }
+    </script>
+</body>
+</html>
